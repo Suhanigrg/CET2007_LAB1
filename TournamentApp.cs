@@ -193,8 +193,71 @@ public class TournamentApp
     // ------------------------------------------------------------ Task 4
     private void RegisterEntrant()
     {
-        // TODO (Task 4)
-        ConsoleUI.ShowWarning("Registering is not built yet (Task 4).");
+        ConsoleUI.ShowHeader("Main Menu > Registrations > Register an entrant");
+
+        // Read tag
+        string tag = InputValidator.ReadTag(
+            "Tag (3-15 letters, digits or _): ");
+
+        // Check duplicate tag
+        if (manager.TagExists(tag))
+        {
+            ConsoleUI.ShowError("The tag " + tag + " is already registered.");
+            ConsoleUI.Pause();
+            return;
+        }
+
+        // Read email
+        string email = InputValidator.ReadEmail("Email: ");
+
+        // Read age
+        int age = InputValidator.ReadIntInRange(
+            "Age (" + TournamentManager.MinAge + "-" + TournamentManager.MaxAge + "): ",
+            TournamentManager.MinAge,
+            TournamentManager.MaxAge
+        );
+
+        // Read tier
+        string tier = InputValidator.ReadChoiceFromList(
+            "Rank tier:",
+            TournamentManager.Tiers
+        );
+
+        // Show registration summary
+        Console.WriteLine();
+        Console.WriteLine("Please check the details:");
+        Console.WriteLine("  Tag:    " + tag);
+        Console.WriteLine("  Email:  " + email);
+        Console.WriteLine("  Age:    " + age);
+        Console.WriteLine("  Tier:   " + tier);
+
+        // Confirm registration
+        bool confirm = InputValidator.ReadYesNo("Register this entrant?");
+
+        if (!confirm)
+        {
+            ConsoleUI.ShowWarning("Registration cancelled.");
+        }
+        else
+        {
+            try
+            {
+                manager.Register(new Entrant(tag, email, age, tier));
+
+                ConsoleUI.ShowSuccess(
+                    tag + " is registered for the Sky Runner Cup."
+                );
+            }
+            catch (DuplicateEntrantException ex)
+            {
+                ConsoleUI.ShowError(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                ConsoleUI.ShowError(ex.Message);
+            }
+        }
+
         ConsoleUI.Pause();
     }
 
