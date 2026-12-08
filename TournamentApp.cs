@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 
@@ -17,6 +18,7 @@ public class TournamentApp
     {
         Logger.GetInstance().Log("Program started.");
         bool running = true;
+
         while (running)
         {
             ConsoleUI.ShowHeader("Main Menu");
@@ -26,21 +28,26 @@ public class TournamentApp
                 "2. Reports",
                 "0. Exit"
             });
+
             int choice = InputValidator.ReadMenuChoice(2);
+
             switch (choice)
             {
                 case 1:
                     ShowRegistrationsMenu();
                     break;
+
                 case 2:
                     ShowReportsMenu();
                     break;
+
                 case 0:
                     if (InputValidator.ReadYesNo("Are you sure you want to exit?"))
                         running = false;
                     break;
             }
         }
+
         Logger.GetInstance().Log("Program finished.");
         ConsoleUI.ShowSuccess("Goodbye!");
     }
@@ -48,33 +55,76 @@ public class TournamentApp
     // ------------------------------------------------------------ Task 3
     private void ShowRegistrationsMenu()
     {
-        // TODO (Task 3): build this submenu by following ShowReportsMenu() below
-        ConsoleUI.ShowWarning("The Registrations menu is not built yet (Task 3).");
-        ConsoleUI.Pause();
+        bool back = false;
+
+        while (!back)
+        {
+            ConsoleUI.ShowHeader("Main Menu > Registrations");
+
+            ConsoleUI.ShowMenu(new string[]
+            {
+                "1. Register an entrant",
+                "2. View all entrants",
+                "3. Change an entrant's tier",
+                "4. Withdraw an entrant",
+                "0. Back to Main Menu"
+            });
+
+            int choice = InputValidator.ReadMenuChoice(4);
+
+            switch (choice)
+            {
+                case 1:
+                    RegisterEntrant();
+                    break;
+
+                case 2:
+                    ViewAllEntrants();
+                    break;
+
+                case 3:
+                    ChangeTier();
+                    break;
+
+                case 4:
+                    WithdrawEntrant();
+                    break;
+
+                case 0:
+                    back = true;
+                    break;
+            }
+        }
     }
 
     // ------------------------------------------------------------ Given
     private void ShowReportsMenu()
     {
         bool back = false;
+
         while (!back)
         {
             ConsoleUI.ShowHeader("Main Menu > Reports");
+
             ConsoleUI.ShowMenu(new string[]
             {
                 "1. Entrants per tier",
                 "2. Find an entrant by tag",
                 "0. Back to Main Menu"
             });
+
             int choice = InputValidator.ReadMenuChoice(2);
+
             switch (choice)
             {
                 case 1:
                     ShowTierReport();
                     break;
+
                 case 2:
                     FindEntrant();
                     break;
+
                 case 0:
                     back = true;
                     break;
@@ -85,20 +135,25 @@ public class TournamentApp
     private void ShowTierReport()
     {
         ConsoleUI.ShowHeader("Main Menu > Reports > Entrants per tier");
+
         foreach (string tier in TournamentManager.Tiers)
             Console.WriteLine($"  {tier,-10}{manager.CountByTier(tier),3}");
+
         ConsoleUI.Pause();
     }
 
     private void FindEntrant()
     {
         ConsoleUI.ShowHeader("Main Menu > Reports > Find an entrant");
+
         string tag = InputValidator.ReadTag("Tag to find: ");
         Entrant entrant = manager.FindByTag(tag);
+
         if (entrant == null)
             ConsoleUI.ShowWarning("No entrant with the tag " + tag + ".");
         else
             ConsoleUI.ShowEntrantTable(new List<Entrant> { entrant });
+
         ConsoleUI.Pause();
     }
 
@@ -112,8 +167,10 @@ public class TournamentApp
     private void ChangeTier()
     {
         ConsoleUI.ShowHeader("Main Menu > Registrations > Change tier");
+
         string tag = InputValidator.ReadTag("Tag: ");
         Entrant entrant = manager.FindByTag(tag);
+
         if (entrant == null)
         {
             ConsoleUI.ShowError("No entrant with the tag " + tag + ".");
@@ -121,10 +178,15 @@ public class TournamentApp
         else
         {
             Console.WriteLine("Current tier: " + entrant.Tier);
-            string newTier = InputValidator.ReadChoiceFromList("New tier:", TournamentManager.Tiers);
+
+            string newTier = InputValidator.ReadChoiceFromList(
+                "New tier:", TournamentManager.Tiers);
+
             manager.ChangeTier(entrant, newTier);
+
             ConsoleUI.ShowSuccess(entrant.Tag + " is now " + newTier + ".");
         }
+
         ConsoleUI.Pause();
     }
 
