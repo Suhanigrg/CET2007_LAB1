@@ -29,7 +29,27 @@ public static class ConsoleUI
             Console.WriteLine("  " + option);
         Console.WriteLine();
     }
+// ------------------------------------------------------------ Task 1
+     public static void ShowError(string message)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("[ERROR] " + message);
+    Console.ResetColor();
+}
 
+    public static void ShowSuccess(string message)
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("[OK] " + message);
+    Console.ResetColor();
+}
+
+    public static void ShowWarning(string message)
+{
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("[!] " + message);
+    Console.ResetColor();
+}
    
 
 
